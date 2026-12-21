@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send me a Christmas Gift — I'll open it in 4 Days</title>
+<meta name="description" content="Create your own Christmas gifting link. Friends decorate it with toys and Mobile Money. Built in Kampala, Uganda.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krisimasi Gifting UG">
+<meta property="og:title" content="Send me a Christmas Gift — I'll open it in 4 Days">
+<meta property="og:description" content="Tap the link, decorate my page with toys and Mobile Money. I'm opening everything on Christmas morning. 🇺🇬">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Send me a Christmas Gift — I'll open it in 4 Days">
+<meta name="twitter:description" content="Tap the link, decorate my page with toys and Mobile Money. I'm opening everything on Christmas morning. 🇺🇬">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff2d95; --pink-hot:#ff0080; --pink-deep:#c40063; --bubble:#ffb3d9;
+  --lav:#b14dff; --mint:#3ee8c0; --aqua:#22d3ff; --gold:#ffcf3f;
+  --plum:#3d0b32; --plum-deep:#26061f;
+  --card:rgba(255,255,255,.72);
+  --shadow:0 26px 60px -22px rgba(196,0,99,.42), 0 8px 22px -10px rgba(61,11,50,.22);
+  --r:34px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Outfit',system-ui,sans-serif;color:var(--plum);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 6% 2%, #ffd0e8 0%, transparent 60%),
+    radial-gradient(880px 600px at 96% 8%, #d9c4ff 0%, transparent 58%),
+    radial-gradient(900px 700px at 50% 46%, #bff0ff 0%, transparent 62%),
+    radial-gradient(800px 600px at 12% 96%, #c9ffe9 0%, transparent 60%),
+    radial-gradient(760px 560px at 92% 92%, #ffd7c2 0%, transparent 58%),
+    linear-gradient(160deg,#ffeaf6,#ffe0f2 22%,#f3e4ff 48%,#e2f6ff 72%,#e6fff6 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.7;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.95) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 68% 62%, rgba(255,45,149,.55) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 42% 86%, rgba(177,77,255,.5) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 84% 18%, rgba(255,255,255,.9) 0 1.4px, transparent 2.4px);
+  background-size:180px 180px, 260px 260px, 320px 320px, 220px 220px;
+  animation:twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.4}to{opacity:.9}}
+canvas#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+canvas#confetti{position:fixed;inset:0;z-index:9999;pointer-events:none}
+#app{position:relative;z-index:2}
+
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:70;overflow:hidden;height:32px;
+  background:linear-gradient(90deg,var(--pink-hot),var(--lav) 40%,var(--aqua) 70%,var(--pink-hot));
+  background-size:220% 100%;animation:slide 9s linear infinite;
+  display:flex;align-items:center;border-bottom:2px solid rgba(255,255,255,.6)}
+@keyframes slide{to{background-position:220% 0}}
+.ribbon div{display:flex;gap:26px;white-space:nowrap;animation:marq 26s linear infinite;
+  font-size:11px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:#fff;
+  text-shadow:0 1px 3px rgba(196,0,99,.6)}
+.ribbon span{display:inline-flex;align-items:center;gap:26px}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.garland{position:fixed;top:32px;left:0;right:0;height:34px;z-index:60;pointer-events:none;
+  display:flex;justify-content:space-around;align-items:flex-start;padding:0 4px;overflow:hidden}
+.bulb{width:9px;height:9px;border-radius:50%;margin-top:3px;animation:blink 1.5s infinite;
+  box-shadow:0 0 12px 4px currentColor, 0 0 22px 8px currentColor;background:currentColor}
+.bulb:nth-child(3n){animation-delay:.28s}.bulb:nth-child(3n+1){animation-delay:.62s}.bulb:nth-child(4n){animation-delay:1s}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
+
+header{position:sticky;top:0;z-index:50;padding:42px 16px 12px;
+  backdrop-filter:blur(20px) saturate(160%);
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.5));
+  border-bottom:2px solid rgba(255,255,255,.9);
+  box-shadow:0 10px 30px -18px rgba(196,0,99,.4)}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:900;font-size:19px;
+  letter-spacing:-.5px;text-decoration:none;
+  background:linear-gradient(100deg,var(--pink-hot),var(--lav) 55%,var(--aqua));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.ug{width:42px;height:28px;border-radius:7px;flex:0 0 auto;
+  box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--pink), 0 8px 18px -6px rgba(196,0,99,.7)}
+.spacer{flex:1}
+.crumb{font-size:12.5px;font-weight:700;color:rgba(61,11,50,.55);letter-spacing:.3px}
+
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;cursor:pointer;border:0;
+  font-family:'Outfit',sans-serif;font-weight:900;font-size:15px;letter-spacing:.25px;
+  padding:16px 28px;border-radius:999px;color:#fff;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  transition:transform .3s cubic-bezier(.34,1.7,.5,1), box-shadow .3s, filter .2s;
+  box-shadow:0 16px 34px -12px rgba(255,0,128,.75), inset 0 3px 0 rgba(255,255,255,.6), inset 0 -5px 0 rgba(150,0,72,.45);
+  text-shadow:0 1px 4px rgba(160,0,80,.5);
+}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(180deg,#ff7abf,var(--pink-hot) 42%,var(--pink-deep))}
+.btn::after{content:"";position:absolute;left:12%;right:12%;top:5px;height:36%;z-index:-1;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),transparent);pointer-events:none}
+.btn:hover{transform:translateY(-4px) scale(1.05);filter:saturate(1.15) brightness(1.06);
+  box-shadow:0 26px 50px -14px rgba(255,0,128,.85), inset 0 3px 0 rgba(255,255,255,.75), inset 0 -5px 0 rgba(150,0,72,.45)}
+.btn:active{transform:translateY(2px) scale(.95);transition-duration:.08s}
+.btn.lav::before{background:linear-gradient(180deg,#cf9bff,var(--lav) 44%,#7a1fd4)}
+.btn.lav{box-shadow:0 16px 34px -12px rgba(177,77,255,.8), inset 0 3px 0 rgba(255,255,255,.6), inset 0 -5px 0 rgba(90,20,160,.45)}
+.btn.gold{color:#5a3a00;text-shadow:none}
+.btn.gold::before{background:linear-gradient(180deg,#fff2b8,var(--gold) 46%,#e8a800)}
+.btn.gold{box-shadow:0 16px 34px -12px rgba(255,207,63,.85), inset 0 3px 0 rgba(255,255,255,.85), inset 0 -5px 0 rgba(180,120,0,.35)}
+.btn.ghost{background:rgba(255,255,255,.8);color:var(--pink-deep);text-shadow:none;
+  border:2.5px solid #fff;box-shadow:0 12px 26px -12px rgba(196,0,99,.45), inset 0 0 0 1.5px rgba(255,45,149,.25)}
+.btn.ghost::before{background:linear-gradient(180deg,#fff,#ffeaf6)}
+.btn.ghost::after{display:none}
+.btn.sm{padding:11px 19px;font-size:13px}
+.btn.wide{width:100%}
+.btn .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.7);
+  animation:rip .7s ease-out forwards;pointer-events:none;z-index:0}
+@keyframes rip{to{transform:scale(2.7);opacity:0}}
+
+main{max-width:1120px;margin:0 auto;padding:26px 16px 110px}
+.card{background:var(--card);border:2.5px solid #fff;border-radius:var(--r);padding:26px;
+  backdrop-filter:blur(18px) saturate(150%);box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+.hero{position:relative;text-align:center;padding:54px 20px 44px;border-radius:46px;overflow:hidden;
+  border:3px solid #fff;
+  background:
+    radial-gradient(600px 340px at 50% -6%, rgba(255,255,255,.95), transparent 68%),
+    linear-gradient(150deg,#ffd6ec,#ffc4e6 24%,#e5d0ff 52%,#cdefff 76%,#d6fff2);
+  box-shadow:0 30px 70px -26px rgba(196,0,99,.5), inset 0 0 0 1.5px rgba(255,255,255,.9)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background-image:
+    radial-gradient(circle at 12% 22%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 16%, #fff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 34% 78%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 70%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 58% 44%, rgba(255,255,255,.9) 0 1.6px, transparent 2.6px);
+  animation:twinkle 4.5s ease-in-out infinite alternate}
+.hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(33px,7.4vw,66px);line-height:1.02;
+  margin:16px 0 14px;letter-spacing:-2.4px;
+  background:linear-gradient(100deg,#ff0080 0%,#b14dff 44%,#00b8e6 78%,#ff2d95 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 18px rgba(255,0,128,.28))}
+.hero p{max-width:540px;margin:0 auto 26px;font-size:17px;line-height:1.62;color:rgba(61,11,50,.78);font-weight:400}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 17px;border-radius:999px;
+  background:#fff;border:2px solid var(--pink);font-size:11.5px;font-weight:900;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--pink-deep);box-shadow:0 8px 20px -8px rgba(255,0,128,.6)}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.floaty{position:absolute;font-size:36px;animation:float 7s ease-in-out infinite;pointer-events:none;
+  filter:drop-shadow(0 10px 16px rgba(196,0,99,.35))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-24px) rotate(8deg)}}
+
+h2{font-family:'Fraunces',serif;font-size:clamp(24px,4.3vw,36px);letter-spacing:-1px;margin:0 0 10px;color:var(--plum-deep)}
+.sub{color:rgba(61,11,50,.62);font-size:15px;margin:0 0 24px;line-height:1.62;font-weight:400}
+section{margin:60px 0}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.step{position:relative;padding:26px 22px 22px;border-radius:28px;border:2.5px solid #fff;
+  background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(255,235,247,.75));box-shadow:var(--shadow)}
+.step .n{position:absolute;top:-15px;left:20px;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px;
+  background:linear-gradient(180deg,#ff7abf,var(--pink-deep));box-shadow:0 10px 22px -6px rgba(255,0,128,.85),inset 0 2px 0 rgba(255,255,255,.6)}
+.step h3{margin:12px 0 6px;font-size:16.5px;color:var(--plum-deep)}
+.step p{margin:0;font-size:14px;line-height:1.62;color:rgba(61,11,50,.68)}
+
+label{display:block;font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--pink-deep);margin:0 0 9px}
+input,textarea{width:100%;padding:15px 18px;border-radius:20px;border:2.5px solid #fff;
+  background:rgba(255,255,255,.92);color:var(--plum);font-family:'Outfit',sans-serif;font-size:16px;
+  transition:border-color .2s,box-shadow .2s;outline:none;
+  box-shadow:0 8px 20px -12px rgba(196,0,99,.4), inset 0 0 0 1.5px rgba(255,45,149,.16)}
+input::placeholder,textarea::placeholder{color:rgba(61,11,50,.36)}
+input:focus,textarea:focus{border-color:var(--pink);
+  box-shadow:0 0 0 5px rgba(255,45,149,.18), 0 10px 24px -12px rgba(196,0,99,.5)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:18px}
+.hint{font-size:12.5px;color:rgba(61,11,50,.58);margin:9px 0 0;line-height:1.55}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:12px 19px;border-radius:999px;border:2.5px solid #fff;cursor:pointer;
+  background:rgba(255,255,255,.88);font-weight:900;font-size:14px;color:var(--pink-deep);
+  box-shadow:0 8px 20px -12px rgba(196,0,99,.45);
+  transition:transform .26s cubic-bezier(.34,1.7,.5,1),background .2s,box-shadow .2s}
+.chip:hover{transform:scale(1.07);background:#fff}
+.chip.on{background:linear-gradient(180deg,#ff7abf,var(--pink-hot));color:#fff;border-color:#fff;
+  box-shadow:0 14px 30px -10px rgba(255,0,128,.9), inset 0 2px 0 rgba(255,255,255,.55)}
+
+.mask{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:18px;
+  font-family:ui-monospace,monospace;font-size:17px;letter-spacing:1.6px;font-weight:700;
+  background:#fff;border:3px dashed var(--pink);color:var(--pink-deep);
+  box-shadow:0 10px 24px -12px rgba(196,0,99,.5)}
+
+.cover{position:relative;border-radius:44px;overflow:hidden;border:3px solid #fff;
+  box-shadow:0 30px 70px -26px rgba(196,0,99,.55)}
+.cover-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cover-art span{position:absolute;font-size:44px;animation:float 8s ease-in-out infinite;
+  filter:drop-shadow(0 8px 14px rgba(120,0,70,.28))}
+.cover-in{position:relative;padding:32px 24px 30px;text-align:center}
+.count{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+.count div{min-width:66px;padding:13px 8px;border-radius:18px;background:rgba(255,255,255,.92);
+  border:2.5px solid #fff;box-shadow:0 12px 26px -14px rgba(120,0,70,.5)}
+.count b{display:block;font-family:'Fraunces',serif;font-size:27px;color:var(--pink-deep);line-height:1}
+.count small{font-size:9.5px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;color:rgba(61,11,50,.5)}
+
+.toys{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.toy{position:relative;cursor:pointer;border-radius:24px;padding:16px 8px 13px;text-align:center;
+  border:2.5px solid #fff;background:rgba(255,255,255,.88);
+  box-shadow:0 10px 24px -16px rgba(196,0,99,.55);
+  transition:transform .28s cubic-bezier(.34,1.7,.5,1),background .2s,box-shadow .28s}
+.toy:hover{transform:translateY(-5px) scale(1.06) rotate(-1.5deg);background:#fff;
+  box-shadow:0 20px 38px -16px rgba(255,0,128,.6)}
+.toy .ico{font-size:31px;display:block;line-height:1;filter:drop-shadow(0 6px 10px rgba(120,0,70,.28))}
+.toy .nm{font-size:11.5px;font-weight:800;margin-top:8px;display:block;color:rgba(61,11,50,.8);line-height:1.3}
+.toy .pr{font-size:11.5px;font-weight:900;color:var(--pink-deep);margin-top:4px;display:block}
+.toy.on{background:linear-gradient(170deg,#ffc9e6,#ffe9f5);border-color:var(--pink);
+  box-shadow:0 18px 34px -14px rgba(255,0,128,.85), inset 0 0 0 1.5px rgba(255,0,128,.35)}
+.toy.on::after{content:"✓";position:absolute;top:7px;right:8px;width:20px;height:20px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,#ff7abf,var(--pink-hot));box-shadow:0 4px 10px rgba(255,0,128,.6)}
+
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:11px}
+.theme{cursor:pointer;border-radius:22px;padding:18px 12px;text-align:center;font-size:12.5px;font-weight:900;
+  color:#fff;text-shadow:0 2px 6px rgba(80,0,50,.45);border:3px solid #fff;position:relative;overflow:hidden;
+  box-shadow:0 10px 24px -14px rgba(120,0,70,.6);
+  transition:transform .28s cubic-bezier(.34,1.7,.5,1),box-shadow .25s}
+.theme:hover{transform:scale(1.06)}
+.theme.on{box-shadow:0 0 0 4px var(--pink), 0 18px 34px -12px rgba(255,0,128,.7)}
+.theme i{display:block;font-size:23px;font-style:normal;margin-bottom:7px;filter:drop-shadow(0 3px 6px rgba(80,0,50,.4))}
+
+.sheet-wrap{position:fixed;inset:0;z-index:400;display:none}
+.sheet-wrap.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(70,5,50,.55);backdrop-filter:blur(10px);animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;
+  border-radius:38px 38px 0 0;padding:24px 20px 34px;border:3px solid #fff;border-bottom:0;
+  background:linear-gradient(180deg,#fff6fc,#ffe9f6);color:var(--plum);
+  animation:up .45s cubic-bezier(.2,.9,.3,1);max-width:660px;margin:0 auto;
+  box-shadow:0 -20px 60px -18px rgba(120,0,70,.6)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet .handle{width:46px;height:6px;border-radius:9px;background:var(--bubble);margin:0 auto 18px}
+.x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;
+  background:rgba(255,255,255,.9);color:var(--pink-deep);font-size:17px;font-weight:900;cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(196,0,99,.6)}
+
+.totals{border-radius:22px;padding:16px 18px;background:rgba(255,255,255,.9);
+  border:2.5px solid #fff;box-shadow:inset 0 0 0 1.5px rgba(255,45,149,.16);margin:16px 0}
+.line{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;color:rgba(61,11,50,.72)}
+.line.big{font-size:19px;font-weight:900;color:var(--pink-deep);border-top:2px solid rgba(255,45,149,.22);margin-top:8px;padding-top:12px}
+
+.linkbox{display:flex;gap:8px;align-items:center;background:#fff;border:3px dashed var(--pink);
+  border-radius:18px;padding:6px 6px 6px 15px;box-shadow:0 10px 24px -14px rgba(196,0,99,.5)}
+.linkbox input{border:0;background:none;padding:10px 0;font-size:13px;font-family:ui-monospace,monospace;box-shadow:none}
+.linkbox input:focus{box-shadow:none}
+.share{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.share button{flex:1;min-width:92px}
+
+.unfurl{border-radius:20px;overflow:hidden;border:2.5px solid #fff;background:#fff;
+  box-shadow:0 16px 34px -18px rgba(196,0,99,.6);margin-top:14px}
+.unfurl .top{height:112px;display:grid;place-items:center;font-size:44px;
+  background:linear-gradient(150deg,#ff6fb5,#b14dff 60%,#22d3ff)}
+.unfurl .top span{filter:drop-shadow(0 6px 12px rgba(80,0,50,.4));animation:float 6s ease-in-out infinite}
+.unfurl .body{padding:12px 14px 14px}
+.unfurl .site{font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--pink-deep);opacity:.75}
+.unfurl .ttl{font-weight:900;font-size:14px;margin:5px 0 3px;color:var(--plum-deep);line-height:1.3}
+.unfurl .dsc{font-size:12px;color:rgba(61,11,50,.6);line-height:1.4}
+
+.pending{display:grid;place-items:center;text-align:center;padding:22px 10px}
+.spin{width:58px;height:58px;border-radius:50%;border:5px solid rgba(255,45,149,.2);
+  border-top-color:var(--pink);animation:sp .8s linear infinite;margin-bottom:16px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dots span{animation:blink 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;
+  font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
+.badge.live{background:linear-gradient(180deg,#8bffe6,#3ee8c0);color:#04402f;border:2px solid #fff;
+  box-shadow:0 8px 18px -8px rgba(62,232,192,.9)}
+.badge.gold{background:#fff;color:var(--pink-deep);border:2px solid var(--pink);
+  box-shadow:0 8px 18px -8px rgba(255,0,128,.5)}
+
+footer{padding:40px 18px 46px;text-align:center;font-size:13px;line-height:1.7;
+  color:rgba(255,255,255,.92);border-top:3px solid #fff;
+  background:linear-gradient(160deg,var(--pink-deep),var(--plum) 55%,#3a0a5e)}
+footer a{color:#ffe0f2;text-decoration:none;font-weight:800;border-bottom:1.5px dotted rgba(255,255,255,.5)}
+.ug-strip{height:6px;border-radius:9px;margin-top:18px;
+  background:linear-gradient(90deg,#000 0 33%,#FCDC04 33% 66%,#D90000 66% 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,130px);z-index:9998;
+  background:linear-gradient(180deg,#ff7abf,var(--pink-deep));color:#fff;font-weight:900;font-size:14px;
+  padding:15px 26px;border-radius:999px;border:2.5px solid #fff;
+  box-shadow:0 22px 46px -14px rgba(120,0,70,.9);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+#toast.show{transform:translate(-50%,0)}
+.center{text-align:center}
+.mono{font-family:ui-monospace,monospace}
+.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear infinite;opacity:.75}
+@keyframes rise{to{transform:translateY(-115vh) rotate(50deg);opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+<div class="ribbon"><div id="marq"></div></div>
+<div class="garland" id="garland"></div>
+<div id="toast"></div>
+
+<div id="app">
+<header>
+  <div class="bar">
+    <a class="brand" href="#/">
+      <svg class="ug" viewBox="0 0 60 40" aria-label="Uganda flag">
+        <rect width="60" height="40" fill="#000"/>
+        <rect y="6.7" width="60" height="6.6" fill="#FCDC04"/>
+        <rect y="13.3" width="60" height="6.6" fill="#D90000"/>
+        <rect y="20" width="60" height="6.6" fill="#000"/>
+        <rect y="26.6" width="60" height="6.6" fill="#FCDC04"/>
+        <rect y="33.3" width="60" height="6.6" fill="#D90000"/>
+        <circle cx="30" cy="20" r="8.4" fill="#fff"/>
+        <g fill="#000">
+          <ellipse cx="29" cy="21.4" rx="4.4" ry="2.9"/>
+          <path d="M31.2 19.2c2-2.4 4.2-2.9 6-2l1.9-1.9.7 2.2c-1.6 1.5-3.6 2.3-5.6 2.6z"/>
+          <path d="M25.8 21.2l-3.4 3.2.9 1 3.6-2.8z"/>
+          <rect x="27.6" y="23.6" width=".9" height="3.4"/>
+          <rect x="30" y="23.6" width=".9" height="3.4"/>
+        </g>
+      </svg>
+      Krisimasi Gifting
+    </a>
+    <div class="spacer"></div>
+    <span class="crumb" id="crumb"></span>
+    <a class="btn sm gold" href="#/create">✨ Create your own</a>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer>
+  <strong style="color:#fff;font-size:15px">Krisimasi Gifting UG</strong><br>
+  Built in Kampala 🇺🇬 · Mobile Money gifting for friends &amp; family<br>
+  Links auto-embed in Snapchat, Discord, WhatsApp and X.<br><br>
+  <a href="#/">Home</a> · <a href="#/create">Create your own</a> · <a href="#/how">How it works</a>
+  <div class="ug-strip" style="max-width:190px;margin:18px auto 0"></div>
+</footer>
+</div>
+
+<script>
+const DB = {
+  all(){ try{ return JSON.parse(localStorage.getItem('kg_gifts')||'{}') }catch(e){ return {} } },
+  save(o){ localStorage.setItem('kg_gifts', JSON.stringify(o)) },
+  get(id){ return this.all()[id] || null },
+  put(g){ const a=this.all(); a[g.id]=g; this.save(a) }
+};
+const money = n => 'UGX ' + Number(n).toLocaleString('en-UG');
+const mask = p => { const d=(p||'').replace(/\D/g,''); return d.slice(0,4) + '*******' + d.slice(-2); };
+const esc = s => (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-3);
+
+const TOYS = [
+  {k:'bear', ico:'🧸', nm:'Teddy Bear', p:12000},
+  {k:'rose', ico:'🌹', nm:'Red Roses', p:9000},
+  {k:'cane', ico:'🍬', nm:'Candy Canes', p:4000},
+  {k:'globe', ico:'🔮', nm:'Snow Globe', p:14000},
+  {k:'cocoa', ico:'☕', nm:'Hot Cocoa Set', p:8000},
+  {k:'ginger', ico:'🍪', nm:'Gingerbread', p:6000},
+  {k:'choc', ico:'🍫', nm:'Chocolate Box', p:10000},
+  {k:'star', ico:'⭐', nm:'Gold Star', p:3500},
+  {k:'socks', ico:'🧦', nm:'Cosy Socks', p:7000},
+  {k:'reindeer', ico:'🦌', nm:'Reindeer Plush', p:16000},
+  {k:'bells', ico:'🔔', nm:'Jingle Bells', p:4500},
+  {k:'cake', ico:'🍰', nm:'Christmas Cake', p:18000}
+];
+const AMOUNTS = [5000,10000,20000,50000,100000];
+const THEMES = [
+  {k:'bubble', ico:'💗', nm:'Bubblegum', g:'linear-gradient(160deg,#ff6fb5,#c4007a)'},
+  {k:'cotton', ico:'🍭', nm:'Cotton Candy', g:'linear-gradient(160deg,#ffa8d8,#a86fff)'},
+  {k:'lav', ico:'🦄', nm:'Lavender Haze', g:'linear-gradient(160deg,#b98bff,#5b1fb0)'},
+  {k:'mint', ico:'❄️', nm:'Mint Frost', g:'linear-gradient(160deg,#6ff0d4,#0f9c86)'},
+  {k:'sky', ico:'✨', nm:'Sky Sparkle', g:'linear-gradient(160deg,#7fd8ff,#1668b8)'},
+  {k:'gold', ico:'👑', nm:'Rose Gold', g:'linear-gradient(160deg,#ffc38f,#b4502a)'}
+];
+
+(function(){
+  const items=['Merry Christmas','Kampala Uganda','Send a gift','Open in 4 days','Money + toys','Create your own link'];
+  const one=items.map(t=>`${t} <span>✦</span>`).join(' ');
+  document.getElementById('marq').innerHTML=`<span>${one}</span><span>${one}</span>`;
+})();
+
+(function snow(){
+  const c=document.getElementById('snow'), x=c.getContext('2d');
+  let W,H,f=[];
+  const cols=['255,255,255','255,110,180','255,190,225','200,160,255'];
+  const rs=()=>{ W=c.width=innerWidth; H=c.height=innerHeight;
+    f=Array.from({length:Math.min(115,Math.floor(W/12))},()=>({
+      x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,
+      s:Math.random()*.8+.25,d:Math.random()*6.28,o:Math.random()*.55+.3,
+      c:cols[Math.floor(Math.random()*cols.length)] })); };
+  rs(); addEventListener('resize',rs);
+  (function loop(){
+    x.clearRect(0,0,W,H);
+    for(const k of f){
+      k.y+=k.s; k.d+=.014; k.x+=Math.sin(k.d)*.6;
+      if(k.y>H+8){ k.y=-8; k.x=Math.random()*W }
+      x.beginPath(); x.arc(k.x,k.y,k.r,0,7); x.fillStyle='rgba('+k.c+','+k.o+')'; x.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+(function(){
+  const gl=['💗','💖','💕','🎀','✨','🩷'];
+  setInterval(()=>{
+    const s=document.createElement('div'); s.className='heart';
+    s.textContent=gl[Math.floor(Math.random()*gl.length)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(Math.random()*16+13)+'px';
+    s.style.animationDuration=(Math.random()*9+11)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),21000);
+  },1500);
+})();
+
+function confetti(n=150){
+  const c=document.getElementById('confetti'), x=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const cols=['#ff2d95','#b14dff','#3ee8c0','#22d3ff','#ffcf3f','#ffffff','#ffb3d9'];
+  const P=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*280,y:innerHeight*.42,
+    vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,w:Math.random()*9+4,h:Math.random()*6+3,
+    c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.38,l:1}));
+  let t=0;
+  (function run(){
+    t++; x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.l-=.006;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.globalAlpha=Math.max(0,p.l);
+      x.fillStyle=p.c; x.beginPath(); x.roundRect(-p.w/2,-p.h/2,p.w,p.h,2); x.fill(); x.restore(); });
+    if(t<200) requestAnimationFrame(run); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+(function(){ const g=document.getElementById('garland'), cols=['#ff2d95','#ffcf3f','#3ee8c0','#b14dff','#22d3ff','#fff'];
+  for(let i=0;i<48;i++){ const b=document.createElement('i'); b.className='bulb';
+    b.style.color=cols[i%cols.length]; g.appendChild(b); } })();
+
+document.addEventListener('pointerdown', e=>{
+  const b=e.target.closest('.btn'); if(!b) return;
+  const r=b.getBoundingClientRect(), s=document.createElement('span');
+  s.className='ripple'; const d=Math.max(r.width,r.height);
+  s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px'; s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s); setTimeout(()=>s.remove(),720);
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.12});
+const observe=()=>document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+const view=document.getElementById('view'), crumb=document.getElementById('crumb');
+
+/* ══════════════ home ══════════════ */
+function home(){
+  crumb.textContent='';
+  const all=Object.values(DB.all()).sort((a,b)=>b.created-a.created).slice(0,3);
+  view.innerHTML=`
+  <div class="hero">
+    <span class="floaty" style="left:5%;top:20%">🎄</span>
+    <span class="floaty" style="right:7%;top:14%;animation-delay:1.4s">🎁</span>
+    <span class="floaty" style="left:13%;bottom:11%;animation-delay:.7s">🔔</span>
+    <span class="floaty" style="right:15%;bottom:17%;animation-delay:2.1s">⭐</span>
+    <span class="floaty" style="left:46%;top:6%;animation-delay:2.8s;font-size:26px">❄️</span>
+    <span class="floaty" style="left:26%;top:34%;animation-delay:3.4s;font-size:22px">💗</span>
+    <span class="floaty" style="right:24%;top:38%;animation-delay:1.9s;font-size:22px">🎀</span>
+    <span class="eyebrow">🇺🇬 Kampala · Christmas 2026</span>
+    <h1>Send me a Christmas Gift.<br>I'll open it in 4 days.</h1>
+    <p>Type your number, get your link, paste it anywhere. Friends decorate it with toys and Mobile Money — your gift unlocks on Christmas morning.</p>
+    <div class="cta-row">
+      <a class="btn" href="#/create">🎁 Create your own link</a>
+      <a class="btn ghost" href="#/how">How it works</a>
+    </div>
+    <div style="margin-top:22px" class="badge gold">Your link auto-embeds in Snapchat · Discord · WhatsApp · X</div>
+  </div>
+
+  <section class="reveal">
+    <h2>Two taps and your link is live</h2>
+    <p class="sub">No app download. No account. No waiting for a prompt. Name, number, message — done.</p>
+    <div class="grid g3">
+      <div class="step"><div class="n">1</div><h3>Make your page</h3><p>Your name, a message, and the number where Mobile Money should land. We mask it automatically.</p></div>
+      <div class="step"><div class="n">2</div><h3>Get your link</h3><p>Instantly. It comes with its own preview card, so it embeds itself the moment you paste it.</p></div>
+      <div class="step"><div class="n">3</div><h3>Gifters approve</h3><p>When someone sends money, the Mobile Money prompt goes to their phone. You just wait for the gift.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Gifters decorate. You unwrap.</h2>
+    <p class="sub">Every gift page is a little Christmas shop — teddy bears, roses, snow globes, candy canes, cake. Pick a decorating theme, add Mobile Money, check out.</p>
+    <div class="grid g3">
+      <div class="card"><div style="font-size:30px">🧸</div><h3 style="margin:10px 0 6px">Toys &amp; treats</h3><p style="margin:0;font-size:14px;color:rgba(61,11,50,.66)">Twelve giftable items from UGX 3,500.</p></div>
+      <div class="card"><div style="font-size:30px">🎀</div><h3 style="margin:10px 0 6px">Decorating themes</h3><p style="margin:0;font-size:14px;color:rgba(61,11,50,.66)">Bubblegum, cotton candy, lavender haze, mint frost.</p></div>
+      <div class="card"><div style="font-size:30px">📲</div><h3 style="margin:10px 0 6px">Mobile Money</h3><p style="margin:0;font-size:14px;color:rgba(61,11,50,.66)">Money goes straight to the receiver's saved number.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card center" style="padding:40px 24px">
+      <h2 style="margin-bottom:8px">Ready to be gifted?</h2>
+      <p class="sub" style="max-width:420px;margin:0 auto 22px">Your link, your Christmas. Takes half a minute.</p>
+      <a class="btn lav" href="#/create">Create your own link</a>
+    </div>
+  </section>
+
+  ${all.length?`<section class="reveal"><h2>Recently opened pages</h2><div class="grid g3">
+    ${all.map(g=>`<a class="card" href="#/gift/${g.id}" style="text-decoration:none;color:inherit;display:block">
+      <div class="badge live">Live</div>
+      <h3 style="margin:12px 0 4px;color:var(--plum-deep)">${esc(g.name)}</h3>
+      <p style="margin:0;font-size:13.5px;color:rgba(61,11,50,.6)">${esc((g.message||'').slice(0,60))}</p></a>`).join('')}
+  </div></section>`:''}
+  `;
+  observe();
+}
+
+/* ══════════════ how ══════════════ */
+function how(){
+  crumb.textContent='How it works';
+  view.innerHTML=`
+  <section class="reveal" style="margin-top:8px">
+    <h2>How the money actually reaches them</h2>
+    <p class="sub">Straight answer, because this is the part people ask about.</p>
+    <div class="grid g2">
+      <div class="card"><div class="badge gold">Receiver</div>
+        <h3 style="margin:12px 0 6px">They just type their number</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(61,11,50,.75)">Creating a page takes a name, a message and a Mobile Money number. That's it — no prompt, no waiting. The link is generated on the spot.</p></div>
+      <div class="card"><div class="badge gold">Gifter</div>
+        <h3 style="margin:12px 0 6px">The prompt goes to the gifter</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(61,11,50,.75)">At checkout the payer gets the Mobile Money prompt on their own handset and approves it there. The receiver never has to approve anything.</p></div>
+      <div class="card"><div class="badge live">Security</div>
+        <h3 style="margin:12px 0 6px">The number is masked</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(61,11,50,.75)">Everyone sees it as <span class="mono" style="color:var(--pink-deep);font-weight:800">0723*******08</span> — enough to recognise, not enough to harvest.</p></div>
+      <div class="card"><div class="badge live">Automatic</div>
+        <h3 style="margin:12px 0 6px">Money lands on its own</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(61,11,50,.75)">Once the gifter approves, the amount goes straight to the receiver's number. No chasing, no screenshots, no manual sending.</p></div>
+    </div>
+  </section>
+  <section class="reveal"><div class="card center">
+    <h2 style="margin-bottom:8px">Make your page</h2>
+    <p class="sub" style="margin:0 auto 20px">Your number stays hidden. Your gifts don't.</p>
+    <a class="btn" href="#/create">Create your own link</a>
+  </div></section>`;
+  observe();
+}
+
+/* ══════════════ create — 2 steps, instant link ══════════════ */
+let draft={name:'',phone:'',message:'',theme:'bubble',id:null}, createStep=1;
+
+function create(){ crumb.textContent='Create your own'; renderCreate(); }
+
+function renderCreate(){
+  const t=THEMES.find(x=>x.k===draft.theme)||THEMES[0];
+  view.innerHTML=`
+  <section style="margin-top:8px;max-width:620px;margin-left:auto;margin-right:auto">
+    <span class="eyebrow">${createStep===1?'Step 1 of 2':'Link ready'}</span>
+    <h2 style="margin-top:12px">${createStep===1?'Build your Christmas page':'Your link is live'}</h2>
+    ${createStep===1?`
+    <p class="sub">This is what friends will open. Make it warm.</p>
+    <div class="card">
+      <div class="field"><label for="nm">Your name</label>
+        <input id="nm" placeholder="e.g. Nakato Brenda" value="${esc(draft.name)}" maxlength="40"></div>
+      <div class="field"><label for="ph">Mobile Money number (to receive gifts)</label>
+        <input id="ph" inputmode="numeric" placeholder="0723456708" value="${esc(draft.phone)}" maxlength="13">
+        <p class="hint">Shown to gifters as <span class="mono" style="color:var(--pink-deep);font-weight:800">${draft.phone.length>=6?mask(draft.phone):'0723*******08'}</span> — masked for security. Money goes here automatically.</p></div>
+      <div class="field"><label for="ms">Your Christmas message</label>
+        <textarea id="ms" placeholder="Send me a Christmas gift, I'm opening everything on the 25th 🎄" maxlength="160">${esc(draft.message)}</textarea></div>
+      <div class="field"><label>Decorating theme</label>
+        <div class="themes" id="th">${THEMES.map(x=>`<div class="theme ${x.k===draft.theme?'on':''}" data-k="${x.k}" style="background:${x.g}"><i>${x.ico}</i>${x.nm}</div>`).join('')}</div></div>
+      <button class="btn wide" id="make">Create my link →</button>
+      <p class="hint center" style="margin-top:14px">No confirmation needed now — the prompt only happens when someone actually pays you.</p>
+    </div>`:''}
+
+    ${createStep===2?`
+    <p class="sub">Paste it anywhere. It carries its own preview card, so it embeds itself in Snapchat, Discord, WhatsApp and X without any code.</p>
+    <div class="card">
+      <div class="badge live" style="margin-bottom:14px">Live · number saved</div>
+      <div class="linkbox"><input id="lnk" readonly value="${shareUrl(draft.id)}">
+        <button class="btn sm" id="copy">Copy</button></div>
+      <div class="share">
+        <button class="btn sm ghost" data-sh="whatsapp">WhatsApp</button>
+        <button class="btn sm ghost" data-sh="snapchat">Snapchat</button>
+        <button class="btn sm ghost" data-sh="discord">Discord</button>
+        <button class="btn sm ghost" data-sh="x">X</button>
+      </div>
+      <p class="hint" style="margin-top:16px">This is exactly how it appears when pasted:</p>
+      <div class="unfurl">
+        <div class="top"><span>🎁</span></div>
+        <div class="body">
+          <div class="site">krisimasi · ug</div>
+          <div class="ttl">Send me a Christmas Gift — I'll open it in 4 Days</div>
+          <div class="dsc">Tap the link, decorate my page with toys and Mobile Money. 🇺🇬</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <a class="btn ghost" href="#/gift/${draft.id}" style="flex:1">View my page</a>
+        <button class="btn lav" id="copy2" style="flex:1">Copy link</button>
+      </div>
+      <p class="hint center" style="margin-top:14px">Number on file: <span class="mono" style="color:var(--pink-deep);font-weight:800">${mask(draft.phone)}</span> · theme ${t.nm}</p>
+    </div>`:''}
+  </section>`;
+
+  if(createStep===1){
+    document.getElementById('th').onclick=e=>{
+      const el=e.target.closest('.theme'); if(!el) return;
+      draft.theme=el.dataset.k;
+      document.querySelectorAll('#th .theme').forEach(x=>x.classList.toggle('on',x===el));
+    };
+    document.getElementById('make').onclick=()=>{
+      const nm=document.getElementById('nm').value.trim();
+      const ph=document.getElementById('ph').value.replace(/\D/g,'');
+      const ms=document.getElementById('ms').value.trim();
+      if(nm.length<2) return toast('Enter your name');
+      if(ph.length<10) return toast('Enter a valid number, e.g. 0723456708');
+      const g={ id:uid(), name:nm, phone:ph, masked:mask(ph),
+        message:ms||'Send me a Christmas gift — I am opening everything on the 25th 🎄',
+        theme:draft.theme, created:Date.now(), opens:Date.now()+4*864e5 };
+      DB.put(g); draft.id=g.id; createStep=2;
+      confetti(190); renderCreate();
+    };
+  }
+  if(createStep===2){
+    const c=()=>navigator.clipboard.writeText(shareUrl(draft.id)).then(()=>toast('Link copied'));
+    document.getElementById('copy').onclick=c;
+    document.getElementById('copy2').onclick=c;
+    document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>doShare(b.dataset.sh, draft.id));
+  }
+}
+
+/* ══════════════ gift page ══════════════ */
+let sel={money:0,toys:new Set(),theme:null};
+
+function giftPage(id){
+  const g=DB.get(id);
+  if(!g){
+    view.innerHTML=`<section class="card center" style="margin-top:40px"><h2>Page not found</h2><p class="sub">That link may have expired.</p><a class="btn" href="#/create">Create your own</a></section>`;
+    return;
+  }
+  crumb.textContent=g.name;
+  const th=THEMES.find(x=>x.k===g.theme)||THEMES[0];
+  const left=Math.max(0,g.opens-Date.now());
+  const d=Math.floor(left/864e5), h=Math.floor(left/36e5)%24, m=Math.floor(left/6e4)%60;
+
+  view.innerHTML=`
+  <div style="display:flex;gap:10px;margin:12px 0 16px;flex-wrap:wrap">
+    <a class="btn sm gold" href="#/create">✨ Create your own</a>
+    <button class="btn sm ghost" id="shareTop">Share this page</button>
+  </div>
+
+  <div class="cover" style="background:${th.g}">
+    <div class="cover-art">
+      <span style="left:5%;top:11%">🎄</span><span style="right:8%;top:17%;animation-delay:1s">🎁</span>
+      <span style="left:11%;bottom:13%;animation-delay:2s">❄️</span><span style="right:13%;bottom:9%;animation-delay:1.6s">🔔</span>
+      <span style="left:47%;top:5%;animation-delay:2.4s;font-size:28px">⭐</span>
+      <span style="left:28%;bottom:24%;animation-delay:.5s;font-size:26px">💗</span>
+      <span style="right:26%;top:32%;animation-delay:2.9s;font-size:24px">🎀</span>
+    </div>
+    <div class="cover-in" style="color:#fff">
+      <span class="badge gold">${th.ico} ${th.nm}</span>
+      <h1 style="font-family:'Fraunces',serif;font-size:clamp(28px,6vw,46px);letter-spacing:-1.6px;margin:16px 0 10px;line-height:1.05;color:#fff;text-shadow:0 4px 16px rgba(80,0,50,.45)">
+        Send <span style="color:#ffe9a0">${esc(g.name.split(' ')[0])}</span> a Christmas Gift</h1>
+      <p style="max-width:440px;margin:0 auto;font-size:16px;line-height:1.6;color:rgba(255,255,255,.95)">${esc(g.message)}</p>
+      <p style="margin:16px 0 0;font-size:12.5px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;opacity:.85">Opens in</p>
+      <div class="count">
+        <div><b>${d}</b><small>days</small></div>
+        <div><b>${h}</b><small>hrs</small></div>
+        <div><b>${m}</b><small>min</small></div>
+      </div>
+      <div style="margin-top:20px"><span class="mask">${g.masked}</span></div>
+      <p style="margin:9px 0 0;font-size:12px;opacity:.88">Money gifts go straight to this number — masked for security.</p>
+    </div>
+  </div>
+
+  <section style="margin:26px 0">
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:19px;color:var(--plum-deep)">Decorate ${esc(g.name.split(' ')[0])}'s page</h3>
+      <p class="sub" style="margin-bottom:20px">Add money, toys and a theme. Every item is a real gift they'll see.</p>
+
+      <label>1. Add a money gift</label>
+      <div class="chips" id="money">
+        ${AMOUNTS.map(a=>`<div class="chip" data-a="${a}">${money(a)}</div>`).join('')}
+        <div class="chip" data-a="custom">Custom</div>
+      </div>
+      <div id="customWrap" style="display:none;margin-top:12px"><input id="customAmt" inputmode="numeric" placeholder="Enter amount in UGX"></div>
+
+      <label style="margin-top:24px">2. Add toys &amp; treats</label>
+      <div class="toys" id="toys">
+        ${TOYS.map(t=>`<div class="toy" data-k="${t.k}"><span class="ico">${t.ico}</span><span class="nm">${t.nm}</span><span class="pr">${money(t.p)}</span></div>`).join('')}
+      </div>
+
+      <label style="margin-top:24px">3. Pick a decorating theme</label>
+      <div class="themes" id="themePick">
+        ${THEMES.map(x=>`<div class="theme ${x.k===g.theme?'on':''}" data-k="${x.k}" style="background:${x.g}"><i>${x.ico}</i>${x.nm}</div>`).join('')}
+      </div>
+
+      <div class="totals">
+        <div class="line"><span>Money gift</span><b id="tMoney">UGX 0</b></div>
+        <div class="line"><span>Toys &amp; treats</span><b id="tToys">UGX 0</b></div>
+        <div class="line big"><span>Total</span><b id="tTotal">UGX 0</b></div>
+      </div>
+      <button class="btn wide" id="go">Continue to checkout</button>
+    </div>
+  </section>
+
+  <section class="reveal"><div class="card center">
+    <h2 style="font-size:22px;margin-bottom:8px">Want your own page?</h2>
+    <p class="sub" style="margin:0 auto 18px">Create a link, paste it anywhere, let people gift you.</p>
+    <a class="btn lav" href="#/create">Create your own</a>
+  </div></section>`;
+
+  sel={money:0,toys:new Set(),theme:g.theme};
+  const moneyEl=document.getElementById('money'), cw=document.getElementById('customWrap');
+  moneyEl.onclick=e=>{
+    const c=e.target.closest('.chip'); if(!c) return;
+    moneyEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+    if(c.dataset.a==='custom'){ cw.style.display='block'; sel.money=Number(document.getElementById('customAmt').value)||0 }
+    else { cw.style.display='none'; sel.money=Number(c.dataset.a) }
+    tally();
+  };
+  cw.querySelector('input').oninput=e=>{ sel.money=Number(e.target.value.replace(/\D/g,''))||0; tally() };
+
+  document.getElementById('toys').onclick=e=>{
+    const t=e.target.closest('.toy'); if(!t) return;
+    const k=t.dataset.k;
+    if(sel.toys.has(k)){ sel.toys.delete(k); t.classList.remove('on') }
+    else { sel.toys.add(k); t.classList.add('on') }
+    tally();
+  };
+  document.getElementById('themePick').onclick=e=>{
+    const el=e.target.closest('.theme'); if(!el) return;
+    sel.theme=el.dataset.k;
+    document.querySelectorAll('#themePick .theme').forEach(x=>x.classList.toggle('on',x===el));
+  };
+  document.getElementById('go').onclick=()=>{
+    if(!sel.money && !sel.toys.size) return toast('Add money or a toy first');
+    openCheckout(g);
+  };
+  document.getElementById('shareTop').onclick=()=>doShare('copy', g.id);
+  observe();
+  startCountdown(g.opens);
+}
+function tally(){
+  const tp=[...sel.toys].reduce((s,k)=>s+(TOYS.find(t=>t.k===k)?.p||0),0);
+  document.getElementById('tMoney').textContent=money(sel.money);
+  document.getElementById('tToys').textContent=money(tp);
+  document.getElementById('tTotal').textContent=money(sel.money+tp);
+}
+function startCountdown(target){
+  const t=setInterval(()=>{
+    const c=document.querySelector('.count'); if(!c){ clearInterval(t); return }
+    const left=Math.max(0,target-Date.now());
+    c.children[0].firstChild.textContent=Math.floor(left/864e5);
+    c.children[1].firstChild.textContent=Math.floor(left/36e5)%24;
+    c.children[2].firstChild.textContent=Math.floor(left/6e4)%60;
+  },30000);
+}
+
+/* ══════════════ checkout — the prompt happens HERE ══════════════ */
+function openCheckout(g){
+  const tp=[...sel.toys].reduce((s,k)=>s+(TOYS.find(t=>t.k===k)?.p||0),0);
+  const total=sel.money+tp;
+  const w=document.createElement('div'); w.className='sheet-wrap open';
+  w.innerHTML=`<div class="sheet-bg"></div><div class="sheet">
+    <button class="x" id="cl">✕</button><div class="handle"></div>
+    <h3 style="margin:0 0 4px;font-family:'Fraunces',serif;font-size:24px;color:var(--plum-deep)">Christmas checkout</h3>
+    <p class="sub" style="margin-bottom:18px">For ${esc(g.name)} · opens in 4 days</p>
+    <div id="cBody">
+      <div class="totals">
+        ${sel.money?`<div class="line"><span>Money gift</span><b>${money(sel.money)}</b></div>`:''}
+        ${[...sel.toys].map(k=>{const t=TOYS.find(x=>x.k===k); return `<div class="line"><span>${t.ico} ${t.nm}</span><b>${money(t.p)}</b></div>`}).join('')}
+        <div class="line"><span>Decorating theme</span><b>Free</b></div>
+        <div class="line big"><span>Total</span><b>${money(total)}</b></div>
+      </div>
+      <div class="field"><label for="gn">Your name</label><input id="gn" placeholder="Who is this gift from?"></div>
+      <div class="field"><label for="gp">Your Mobile Money number</label><input id="gp" inputmode="numeric" placeholder="07XXXXXXXX" maxlength="13">
+        <p class="hint">The prompt comes to this phone. You approve it there.</p></div>
+      <button class="btn wide" id="pay">Pay ${money(total)}</button>
+      <p class="hint center" style="margin-top:14px">${money(sel.money)} of this goes straight to <span class="mono" style="color:var(--pink-deep);font-weight:800">${g.masked}</span> — no confirmation needed from them.</p>
+    </div>
+  </div>`;
+  document.body.appendChild(w);
+  const close=()=>w.remove();
+  w.querySelector('#cl').onclick=close;
+  w.querySelector('.sheet-bg').onclick=close;
+
+  const runPrompt=(payer, amt)=>{
+    const body=w.querySelector('#cBody');
+    body.innerHTML=`<div class="pending">
+      <div class="spin"></div>
+      <strong>Prompt sent to ${payer}<span class="dots"><span>.</span><span>.</span><span>.</span></span></strong>
+      <p class="hint" style="margin-top:8px">Check your phone and approve ${money(amt)}.</p>
+      <button class="btn ghost sm" id="resend" style="margin-top:16px">Resend prompt</button>
+    </div>`;
+    body.querySelector('#resend').onclick=()=>{ toast('Prompt resent'); runPrompt(payer, amt) };
+    setTimeout(()=>{
+      if(!w.isConnected) return;
+      body.innerHTML=`<div class="pending">
+        <div style="font-size:52px;margin-bottom:12px">🎁</div>
+        <h3 style="margin:0 0 8px;font-family:'Fraunces',serif;font-size:22px;color:var(--pink-deep)">Gift delivered</h3>
+        <p style="margin:0 0 4px;font-size:14.5px;color:rgba(61,11,50,.8)">${money(sel.money)} sent to <span class="mono">${g.masked}</span></p>
+        <p class="hint" style="margin-bottom:20px">${esc(g.name.split(' ')[0])} will unwrap everything in 4 days.</p>
+        <button class="btn wide" id="done">Done</button>
+        <button class="btn ghost wide" id="again" style="margin-top:10px">Send another gift</button>
+      </div>`;
+      confetti(210);
+      body.querySelector('#done').onclick=close;
+      body.querySelector('#again').onclick=close;
+    },3400);
+  };
+
+  w.querySelector('#pay').onclick=()=>{
+    const nm=w.querySelector('#gn').value.trim();
+    const ph=w.querySelector('#gp').value.replace(/\D/g,'');
+    if(nm.length<2) return toast('Enter your name');
+    if(ph.length<10) return toast('Enter your number');
+    runPrompt(mask(ph), total);
+  };
+}
+
+/* ══════════════ share ══════════════ */
+function shareUrl(id){ return location.origin + location.pathname + '#/gift/' + id }
+function doShare(kind, id){
+  const url=shareUrl(id), txt='Send me a Christmas Gift 🎄 — I will open it in 4 Days';
+  if(kind==='copy'){ navigator.clipboard.writeText(url).then(()=>toast('Link copied')); return }
+  if(kind==='discord'){ navigator.clipboard.writeText(url).then(()=>toast('Copied — paste it in Discord')); return }
+  const m={
+    whatsapp:'https://wa.me/?text='+encodeURIComponent(txt+' '+url),
+    x:'https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url),
+    snapchat:'https://www.snapchat.com/scan?attachmentUrl='+encodeURIComponent(url)
+  };
+  window.open(m[kind]||url,'_blank','noopener');
+}
+
+/* ══════════════ router ══════════════ */
+function route(){
+  const h=location.hash.replace(/^#/,'')||'/';
+  if(h==='/create'){ createStep=1; draft={name:'',phone:'',message:'',theme:'bubble',id:null}; create() }
+  else if(h==='/how') how();
+  else if(h.startsWith('/gift/')) giftPage(h.split('/')[2]);
+  else home();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
