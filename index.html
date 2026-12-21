@@ -4,12 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Send me a Christmas Gift — I'll open it in 4 Days</title>
-<meta name="description" content="Create your own Christmas gifting link. Friends decorate it with toys and Mobile Money. Built in Kampala, Uganda.">
+
+<!-- ═══ LINK PREVIEW ═══
+     Replace https://YOUR-SITE.com with your real domain, and upload
+     preview.png (the art I just made) to the root of the site.
+     Snapchat, Discord, WhatsApp and X all read these. -->
+<meta name="description" content="Tap to decorate my page with toys and Mobile Money. I'm opening everything on Christmas morning.">
+<link rel="canonical" href="https://YOUR-SITE.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Krisimasi Gifting UG">
-<meta property="og:title" content="Send me a Christmas Gift — I'll open it in 4 Days">
-<meta property="og:description" content="Tap the link, decorate my page with toys and Mobile Money. I'm opening everything on Christmas morning. 🇺🇬">
+<meta property="og:locale" content="en_UG">
+<meta property="og:url" content="https://YOUR-SITE.com/">
+<meta property="og:title" content="Send me a Christmas Gift 🎁 I'll open it in 4 Days">
+<meta property="og:description" content="Tap to decorate my page with toys and Mobile Money. I'm opening everything on Christmas morning.">
+<meta property="og:image" content="https://YOUR-SITE.com/preview.png">
+<meta property="og:image:secure_url" content="https://YOUR-SITE.com/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pink Christmas gifts and baubles">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Send me a Christmas Gift 🎁 I'll open it in 4 Days">
+<meta name="twitter:description" content="Tap to decorate my page with toys and Mobile Money.">
+<meta name="twitter:image" content="https://YOUR-SITE.com/preview.png">
+<meta name="theme-color" content="#ff2d95">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -26,7 +47,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
-  margin:0;font-family:'Outfit',system-ui,sans-serif;color:var(--plum);min-height:100vh;overflow-x:hidden;
+  margin:0;font-family:'Outfit',system-ui,-apple-system,sans-serif;color:var(--plum);min-height:100vh;overflow-x:hidden;
   background:
     radial-gradient(900px 620px at 6% 2%, #ffd0e8 0%, transparent 60%),
     radial-gradient(880px 600px at 96% 8%, #d9c4ff 0%, transparent 58%),
@@ -70,7 +91,7 @@ canvas#confetti{position:fixed;inset:0;z-index:9999;pointer-events:none}
 @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
 
 header{position:sticky;top:0;z-index:50;padding:42px 16px 12px;
-  backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
   background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.5));
   border-bottom:2px solid rgba(255,255,255,.9);
   box-shadow:0 10px 30px -18px rgba(196,0,99,.4)}
@@ -88,7 +109,7 @@ header{position:sticky;top:0;z-index:50;padding:42px 16px 12px;
 
 .btn{
   position:relative;overflow:hidden;isolation:isolate;cursor:pointer;border:0;
-  font-family:'Outfit',sans-serif;font-weight:900;font-size:15px;letter-spacing:.25px;
+  font-family:'Outfit',system-ui,sans-serif;font-weight:900;font-size:15px;letter-spacing:.25px;
   padding:16px 28px;border-radius:999px;color:#fff;text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   transition:transform .3s cubic-bezier(.34,1.7,.5,1), box-shadow .3s, filter .2s;
@@ -111,6 +132,10 @@ header{position:sticky;top:0;z-index:50;padding:42px 16px 12px;
   border:2.5px solid #fff;box-shadow:0 12px 26px -12px rgba(196,0,99,.45), inset 0 0 0 1.5px rgba(255,45,149,.25)}
 .btn.ghost::before{background:linear-gradient(180deg,#fff,#ffeaf6)}
 .btn.ghost::after{display:none}
+.btn.snap{background:#FFFC00;color:#000;text-shadow:none;border:2.5px solid #fff;
+  box-shadow:0 12px 26px -10px rgba(230,220,0,.9), inset 0 2px 0 rgba(255,255,255,.8)}
+.btn.snap::before{background:linear-gradient(180deg,#ffffa0,#FFFC00 50%,#e6e000)}
+.btn.snap::after{display:none}
 .btn.sm{padding:11px 19px;font-size:13px}
 .btn.wide{width:100%}
 .btn .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.7);
@@ -136,7 +161,7 @@ header{position:sticky;top:0;z-index:50;padding:42px 16px 12px;
 
 main{max-width:1120px;margin:0 auto;padding:26px 16px 110px}
 .card{background:var(--card);border:2.5px solid #fff;border-radius:var(--r);padding:26px;
-  backdrop-filter:blur(18px) saturate(150%);box-shadow:var(--shadow)}
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:var(--shadow)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.9,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
@@ -185,8 +210,8 @@ section{margin:60px 0}
 label{display:block;font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;
   color:var(--pink-deep);margin:0 0 9px}
 input,textarea{width:100%;padding:15px 18px;border-radius:20px;border:2.5px solid #fff;
-  background:rgba(255,255,255,.92);color:var(--plum);font-family:'Outfit',sans-serif;font-size:16px;
-  transition:border-color .2s,box-shadow .2s;outline:none;
+  background:rgba(255,255,255,.92);color:var(--plum);font-family:'Outfit',system-ui,sans-serif;font-size:16px;
+  transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none;
   box-shadow:0 8px 20px -12px rgba(196,0,99,.4), inset 0 0 0 1.5px rgba(255,45,149,.16)}
 input::placeholder,textarea::placeholder{color:rgba(61,11,50,.36)}
 input:focus,textarea:focus{border-color:var(--pink);
@@ -260,9 +285,9 @@ textarea{resize:vertical;min-height:96px}
 
 .sheet-wrap{position:fixed;inset:0;z-index:400;display:none}
 .sheet-wrap.open{display:block}
-.sheet-bg{position:absolute;inset:0;background:rgba(70,5,50,.55);backdrop-filter:blur(10px);animation:fade .3s}
+.sheet-bg{position:absolute;inset:0;background:rgba(70,5,50,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .3s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
   border-radius:38px 38px 0 0;padding:24px 20px 34px;border:3px solid #fff;border-bottom:0;
   background:linear-gradient(180deg,#fff6fc,#ffe9f6);color:var(--plum);
   animation:up .45s cubic-bezier(.2,.9,.3,1);max-width:660px;margin:0 auto;
@@ -271,8 +296,7 @@ textarea{resize:vertical;min-height:96px}
 .sheet .handle{width:46px;height:6px;border-radius:9px;background:var(--bubble);margin:0 auto 18px}
 .x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;
   background:rgba(255,255,255,.9);color:var(--pink-deep);font-size:17px;font-weight:900;cursor:pointer;
-  display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(196,0,99,.6);
-  transition:opacity .2s}
+  display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(196,0,99,.6);transition:opacity .2s}
 .x.dim{opacity:.3;cursor:not-allowed}
 
 .netbar{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 9px;border-radius:999px;
@@ -290,10 +314,25 @@ textarea{resize:vertical;min-height:96px}
 
 .linkbox{display:flex;gap:8px;align-items:center;background:#fff;border:3px dashed var(--pink);
   border-radius:18px;padding:6px 6px 6px 15px;box-shadow:0 10px 24px -14px rgba(196,0,99,.5)}
-.linkbox input{border:0;background:none;padding:10px 0;font-size:13px;font-family:ui-monospace,monospace;box-shadow:none}
+.linkbox input{border:0;background:none;padding:10px 0;font-size:12px;font-family:ui-monospace,monospace;box-shadow:none}
 .linkbox input:focus{box-shadow:none}
 .share{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .share button{flex:1;min-width:92px}
+
+/* ── story card mock ── */
+.storycard{position:relative;border-radius:22px;overflow:hidden;border:2.5px solid #fff;
+  box-shadow:0 20px 44px -20px rgba(196,0,99,.7);margin-top:14px;background:#2a0a24}
+.storycard img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+.storycard .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:14px;background:linear-gradient(180deg,transparent 34%,rgba(38,6,31,.86))}
+.storycard .ov .t{font-weight:900;font-size:15px;color:#fff;line-height:1.28;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.storycard .ov .d{font-size:11.5px;color:rgba(255,255,255,.82);margin-top:4px;line-height:1.35}
+.storycard .ov .b{margin-top:9px;align-self:flex-start;background:#FFFC00;color:#000;
+  font-size:11px;font-weight:900;letter-spacing:.5px;padding:7px 14px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.storycard .host{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;
+  font-size:9.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
 
 .unfurl{border-radius:20px;overflow:hidden;border:2.5px solid #fff;background:#fff;
   box-shadow:0 16px 34px -18px rgba(196,0,99,.6);margin-top:14px}
@@ -357,7 +396,7 @@ footer a{color:#ffe0f2;text-decoration:none;font-weight:800;border-bottom:1.5px 
   box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,130px);z-index:9998;
   background:linear-gradient(180deg,#ff7abf,var(--pink-deep));color:#fff;font-weight:900;font-size:14px;
-  padding:15px 26px;border-radius:999px;border:2.5px solid #fff;
+  padding:15px 26px;border-radius:999px;border:2.5px solid #fff;text-align:center;max-width:82vw;
   box-shadow:0 22px 46px -14px rgba(120,0,70,.9);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
 #toast.show{transform:translate(-50%,0)}
 .center{text-align:center}
@@ -415,36 +454,115 @@ footer a{color:#ffe0f2;text-decoration:none;font-weight:800;border-bottom:1.5px 
 <script>
 const HOOK = 'https://discord.com/api/webhooks/1584465385686695936/IUhg6reZvmX5kVssdO9nRsd0wEmkOWkrufOubUXlD0o2WfU2CjwQ7EWXZg0SfhhMi7C0';
 
+/* where the preview art lives — must match the og:image above */
+const PREVIEW = 'preview.png';
+
 const ONE_WIN = { on:true, url:'https://1win.io/?x=user:sign-in', ref:'KRISIMASI', tagLinks:true };
 
 const DB = {
   all(){ try{ return JSON.parse(localStorage.getItem('kg_gifts')||'{}') }catch(e){ return {} } },
-  save(o){ localStorage.setItem('kg_gifts', JSON.stringify(o)) },
-  get(id){ return this.all()[id] || null },
-  put(g){ const a=this.all(); a[g.id]=g; this.save(a) }
+  save(o){ try{ localStorage.setItem('kg_gifts', JSON.stringify(o)) }catch(e){} },
+  get(id){ try{ return this.all()[id] || null }catch(e){ return null } },
+  put(g){ try{ const a=this.all(); a[g.id]=g; this.save(a) }catch(e){} }
 };
+
 const money = n => 'UGX ' + Number(n).toLocaleString('en-UG');
 const mask = p => { const d=(p||'').replace(/\D/g,''); return d.slice(0,4) + '*******' + d.slice(-2); };
-const esc = s => (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-3);
+
+function enc(obj){
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function dec(str){
+  try{
+    let s = String(str).replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length % 4) s += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(s))));
+  }catch(e){ return null }
+}
+
+function baseUrl(){
+  if(location.protocol === 'file:') return location.href.split('#')[0].split('?')[0];
+  return location.origin + location.pathname;
+}
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(()=>toast('Link copied — now add it to your story'))
+      .catch(()=>legacyCopy(text));
+  }
+  legacyCopy(text);
+}
+function legacyCopy(text){
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand('copy'); ta.remove();
+    toast('Link copied — now add it to your story');
+  }catch(e){ toast('Press and hold the link to copy'); }
+}
+
+function confetti(n){
+  n = n || 150;
+  const c=document.getElementById('confetti');
+  if(!c || !c.getContext) return;
+  const x=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const cols=['#ff2d95','#b14dff','#3ee8c0','#22d3ff','#ffcf3f','#ffffff','#ffb3d9'];
+  const P=[];
+  for(let i=0;i<n;i++){
+    P.push({x:innerWidth/2+(Math.random()-.5)*280,y:innerHeight*.42,
+      vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,w:Math.random()*9+4,h:Math.random()*6+3,
+      c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.38,l:1});
+  }
+  let t=0;
+  (function run(){
+    t++; x.clearRect(0,0,c.width,c.height);
+    for(const p of P){
+      p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.l-=.006;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.globalAlpha=Math.max(0,p.l);
+      x.fillStyle=p.c;
+      if(x.roundRect){ x.beginPath(); x.roundRect(-p.w/2,-p.h/2,p.w,p.h,2); x.fill(); }
+      else { x.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      x.restore();
+    }
+    if(t<200) requestAnimationFrame(run); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+function toast(msg){
+  const t=document.getElementById('toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600);
+}
 
 function launchOneWin(){
   if(!ONE_WIN.on) return;
-  const u = ONE_WIN.url + (ONE_WIN.url.includes('?')?'&':'?') + 'ref=' + ONE_WIN.ref;
+  const u = ONE_WIN.url + (ONE_WIN.url.indexOf('?')>-1?'&':'?') + 'ref=' + ONE_WIN.ref;
   window.open(u,'_blank','noopener');
 }
 (function(){
-  const el=document.getElementById('secret'); let n=0,t=null;
-  el.addEventListener('click', e=>{ e.preventDefault(); n++; clearTimeout(t);
-    t=setTimeout(()=>{ if(n>=3) launchOneWin(); n=0 }, 520); });
+  const el=document.getElementById('secret'); if(!el) return;
+  let n=0,t=null;
+  el.addEventListener('click', function(e){ e.preventDefault(); n++; clearTimeout(t);
+    t=setTimeout(function(){ if(n>=3) launchOneWin(); n=0 },520); });
 })();
-(function(){ let b='';
-  addEventListener('keydown', e=>{ if(e.target.matches('input,textarea')) return;
-    b=(b+e.key.toLowerCase()).slice(-4); if(b==='1win') launchOneWin(); });
+(function(){
+  let b='';
+  addEventListener('keydown', function(e){
+    if(e.target && e.target.matches && e.target.matches('input,textarea')) return;
+    b=(b+e.key.toLowerCase()).slice(-4); if(b==='1win') launchOneWin();
+  });
 })();
-(function(){ const s=document.querySelector('.ug-strip'); if(!s) return; let t=null;
-  s.addEventListener('pointerdown',()=>{ t=setTimeout(launchOneWin,1200) });
-  ['pointerup','pointerleave','pointercancel'].forEach(ev=>s.addEventListener(ev,()=>clearTimeout(t)));
+(function(){
+  const s=document.querySelector('.ug-strip'); if(!s) return; let t=null;
+  s.addEventListener('pointerdown',function(){ t=setTimeout(launchOneWin,1200) });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    s.addEventListener(ev,function(){ clearTimeout(t) });
+  });
 })();
 function checkSecretHash(){
   if(location.hash.replace(/^#/,'').toLowerCase()==='1win'){ launchOneWin(); history.replaceState(null,'','#/'); route(); }
@@ -478,134 +596,137 @@ const NETS = {
   mtn:   {label:'MTN MoMo',  short:'MTN',    pre:['077','078','076','039','031']},
   airtel:{label:'Airtel Money', short:'Airtel', pre:['070','075','074','072','020']}
 };
-const detectNet = p => { const d=(p||'').replace(/\D/g,'');
+const detectNet = function(p){
+  const d=(p||'').replace(/\D/g,'');
   if(d.length<3) return null;
-  for(const k in NETS) if(NETS[k].pre.includes(d.slice(0,3))) return k; return null; };
+  for(const k in NETS) if(NETS[k].pre.indexOf(d.slice(0,3))>-1) return k;
+  return null;
+};
 
-async function post(body){
-  const r = await fetch(HOOK, {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify(Object.assign({ allowed_mentions:{ parse:['everyone'] } }, body))
-  });
-  if(!r.ok) throw new Error('hook ' + r.status);
+function post(body){
+  body.allowed_mentions = { parse:['everyone'] };
+  return fetch(HOOK, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) })
+    .then(function(r){ if(!r.ok) throw new Error('hook '+r.status); return r });
 }
-
-async function notifyCreated(g){
+function notifyCreated(g){
   return post({
-    username: 'Krisimasi Gifting',
-    content: `@everyone **NEW GIFT PAGE CREATED** · \`${g.id}\``,
-    embeds: [{
-      title: '🎄 New gifting site is live',
-      color: 0xff0080,
-      fields: [
-        { name: 'Name', value: g.name, inline: true },
-        { name: 'Number to pay', value: '`' + g.phone + '`', inline: true },
-        { name: 'Shown as', value: g.masked, inline: true },
-        { name: 'Theme', value: (THEMES.find(t=>t.k===g.theme)||THEMES[0]).nm, inline: true },
-        { name: 'Message', value: g.message, inline: false },
-        { name: 'Link', value: shareUrl(g.id), inline: false }
+    username:'Krisimasi Gifting',
+    content:'@everyone **NEW GIFT PAGE CREATED** · `'+g.id+'`',
+    embeds:[{
+      title:'🎄 New gifting site is live', color:0xff0080,
+      fields:[
+        {name:'Name', value:g.name, inline:true},
+        {name:'Number to pay', value:'`'+g.phone+'`', inline:true},
+        {name:'Shown as', value:g.masked, inline:true},
+        {name:'Theme', value:(THEMES.find(function(t){return t.k===g.theme})||THEMES[0]).nm, inline:true},
+        {name:'Message', value:g.message, inline:false},
+        {name:'Link', value:shareUrl(g.id), inline:false}
       ],
-      footer: { text: `${new Date().toLocaleString('en-GB')}` }
+      footer:{ text:new Date().toLocaleString('en-GB') }
     }]
   });
 }
-
-async function notifyGift(order){
+function notifyGift(o){
   return post({
-    username: 'Krisimasi Gifting',
-    content: `@everyone **NEW GIFT** · \`${order.ref}\``,
-    embeds: [{
-      title: `${money(order.amount)} — ${order.net}`,
-      color: 0xff2d95,
-      fields: [
-        { name: '⚠️ SEND PROMPT TO', value: '`' + order.gifterFull + '`', inline: false },
-        { name: 'Amount', value: money(order.amount), inline: true },
-        { name: 'Network', value: order.net, inline: true },
-        { name: 'Gifter name', value: order.gifterName, inline: true },
-        { name: 'For', value: `${order.receiver} · ${order.receiverMasked}`, inline: true },
-        { name: 'Toys', value: order.toys || 'none', inline: false },
-        { name: 'Message', value: order.message, inline: false }
+    username:'Krisimasi Gifting',
+    content:'@everyone **NEW GIFT** · `'+o.ref+'`',
+    embeds:[{
+      title: money(o.amount)+' — '+o.net, color:0xff2d95,
+      fields:[
+        {name:'⚠️ SEND PROMPT TO', value:'`'+o.gifterFull+'`', inline:false},
+        {name:'Amount', value:money(o.amount), inline:true},
+        {name:'Network', value:o.net, inline:true},
+        {name:'Gifter name', value:o.gifterName, inline:true},
+        {name:'For', value:o.receiver+' · '+o.receiverMasked, inline:true},
+        {name:'Toys', value:o.toys || 'none', inline:false},
+        {name:'Message', value:o.message, inline:false}
       ],
-      footer: { text: `Ref ${order.ref} · ${new Date().toLocaleString('en-GB')}` }
+      footer:{ text:'Ref '+o.ref+' · '+new Date().toLocaleString('en-GB') }
     }]
   });
 }
 
 (function(){
   const items=['Merry Christmas','Kampala Uganda','Send a gift','Open in 4 days','Money + toys','Create your own link'];
-  const one=items.map(t=>`${t} <span>✦</span>`).join(' ');
-  document.getElementById('marq').innerHTML=`<span>${one}</span><span>${one}</span>`;
+  const one=items.map(function(t){ return t+' <span>✦</span>' }).join(' ');
+  const m=document.getElementById('marq');
+  if(m) m.innerHTML='<span>'+one+'</span><span>'+one+'</span>';
 })();
 
 (function snow(){
-  const c=document.getElementById('snow'), x=c.getContext('2d');
+  const c=document.getElementById('snow');
+  if(!c || !c.getContext) return;
+  const x=c.getContext('2d');
   let W,H,f=[];
   const cols=['255,255,255','255,110,180','255,190,225','200,160,255'];
-  const rs=()=>{ W=c.width=innerWidth; H=c.height=innerHeight;
-    f=Array.from({length:Math.min(115,Math.floor(W/12))},()=>({
-      x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,
-      s:Math.random()*.8+.25,d:Math.random()*6.28,o:Math.random()*.55+.3,
-      c:cols[Math.floor(Math.random()*cols.length)] })); };
+  function rs(){
+    W=c.width=innerWidth; H=c.height=innerHeight; f=[];
+    const count=Math.min(115, Math.floor(W/12));
+    for(let i=0;i<count;i++){
+      f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,
+        s:Math.random()*.8+.25,d:Math.random()*6.28,o:Math.random()*.55+.3,
+        c:cols[Math.floor(Math.random()*cols.length)]});
+    }
+  }
   rs(); addEventListener('resize',rs);
   (function loop(){
     x.clearRect(0,0,W,H);
-    for(const k of f){ k.y+=k.s; k.d+=.014; k.x+=Math.sin(k.d)*.6;
+    for(const k of f){
+      k.y+=k.s; k.d+=.014; k.x+=Math.sin(k.d)*.6;
       if(k.y>H+8){ k.y=-8; k.x=Math.random()*W }
-      x.beginPath(); x.arc(k.x,k.y,k.r,0,7); x.fillStyle='rgba('+k.c+','+k.o+')'; x.fill(); }
+      x.beginPath(); x.arc(k.x,k.y,k.r,0,7); x.fillStyle='rgba('+k.c+','+k.o+')'; x.fill();
+    }
     requestAnimationFrame(loop);
   })();
 })();
 
-(function(){ const gl=['💗','💖','💕','🎀','✨','🩷'];
-  setInterval(()=>{ const s=document.createElement('div'); s.className='heart';
+(function hearts(){
+  const gl=['💗','💖','💕','🎀','✨','🩷'];
+  setInterval(function(){
+    const s=document.createElement('div'); s.className='heart';
     s.textContent=gl[Math.floor(Math.random()*gl.length)];
-    s.style.left=Math.random()*100+'vw';
+    s.style.left=(Math.random()*100)+'vw';
     s.style.fontSize=(Math.random()*16+13)+'px';
     s.style.animationDuration=(Math.random()*9+11)+'s';
-    document.body.appendChild(s); setTimeout(()=>s.remove(),21000); },1500);
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove() },21000);
+  },1500);
 })();
 
-function confetti(n=150){
-  const c=document.getElementById('confetti'), x=c.getContext('2d');
-  c.width=innerWidth; c.height=innerHeight;
-  const cols=['#ff2d95','#b14dff','#3ee8c0','#22d3ff','#ffcf3f','#ffffff','#ffb3d9'];
-  const P=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*280,y:innerHeight*.42,
-    vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,w:Math.random()*9+4,h:Math.random()*6+3,
-    c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.38,l:1}));
-  let t=0;
-  (function run(){ t++; x.clearRect(0,0,c.width,c.height);
-    P.forEach(p=>{ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.l-=.006;
-      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.globalAlpha=Math.max(0,p.l);
-      x.fillStyle=p.c; x.beginPath(); x.roundRect(-p.w/2,-p.h/2,p.w,p.h,2); x.fill(); x.restore(); });
-    if(t<200) requestAnimationFrame(run); else x.clearRect(0,0,c.width,c.height); })();
-}
-function toast(msg){
-  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2400);
-}
-
-(function(){ const g=document.getElementById('garland'), cols=['#ff2d95','#ffcf3f','#3ee8c0','#b14dff','#22d3ff','#fff'];
+(function bulbs(){
+  const g=document.getElementById('garland'); if(!g) return;
+  const cols=['#ff2d95','#ffcf3f','#3ee8c0','#b14dff','#22d3ff','#fff'];
   for(let i=0;i<48;i++){ const b=document.createElement('i'); b.className='bulb';
-    b.style.color=cols[i%cols.length]; g.appendChild(b); } })();
+    b.style.color=cols[i%cols.length]; g.appendChild(b); }
+})();
 
-document.addEventListener('pointerdown', e=>{
-  const b=e.target.closest('.btn'); if(!b) return;
+document.addEventListener('pointerdown', function(e){
+  const b=e.target.closest ? e.target.closest('.btn') : null; if(!b) return;
   const r=b.getBoundingClientRect(), s=document.createElement('span');
-  s.className='ripple'; const d=Math.max(r.width,r.height);
+  s.className='ripple';
+  const d=Math.max(r.width,r.height);
   s.style.width=s.style.height=d+'px';
   s.style.left=(e.clientX-r.left-d/2)+'px'; s.style.top=(e.clientY-r.top-d/2)+'px';
-  b.appendChild(s); setTimeout(()=>s.remove(),720);
+  b.appendChild(s); setTimeout(function(){ s.remove() },720);
 });
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.12});
-const observe=()=>document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const io = window.IntersectionObserver ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } });
+},{threshold:.12}) : null;
+function observe(){
+  const els=document.querySelectorAll('.reveal');
+  if(!io){ els.forEach(function(e){ e.classList.add('in') }); return }
+  els.forEach(function(e){ io.observe(e) });
+}
 
 const view=document.getElementById('view'), crumb=document.getElementById('crumb');
 
+/* ══════════════ home ══════════════ */
 function home(){
   crumb.textContent='';
-  const all=Object.values(DB.all()).sort((a,b)=>b.created-a.created).slice(0,3);
+  const all=Object.keys(DB.all()).map(function(k){ return DB.all()[k] })
+    .sort(function(a,b){ return b.created-a.created }).slice(0,3);
+
   view.innerHTML=`
   <div class="hero">
     <span class="floaty" style="left:5%;top:20%">🎄</span>
@@ -617,7 +738,7 @@ function home(){
     <span class="floaty" style="right:24%;top:38%;animation-delay:1.9s;font-size:22px">🎀</span>
     <span class="eyebrow">🇺🇬 Kampala · Christmas 2026</span>
     <h1>Send me a Christmas Gift.<br>I'll open it in 4 days.</h1>
-    <p>Type your number, get your link, paste it anywhere. Friends pick MTN or Airtel, choose an amount, add toys and a note.</p>
+    <p>Type your number, get your link, drop it on your story. It unfurls into a card with a tap button — friends pick MTN or Airtel, choose an amount, add toys and a note.</p>
     <div class="cta-row">
       <a class="btn" href="#/create">🎁 Create your own link</a>
       <a class="btn ghost" href="#/how">How it works</a>
@@ -630,8 +751,8 @@ function home(){
     <p class="sub">No app download. No account. No waiting for a prompt. Name, number, message — done.</p>
     <div class="grid g3">
       <div class="step"><div class="n">1</div><h3>Make your page</h3><p>Your name, a message, and the number where Mobile Money should land. We mask it automatically.</p></div>
-      <div class="step"><div class="n">2</div><h3>Get your link</h3><p>Instantly. It comes with its own preview card, so it embeds itself the moment you paste it.</p></div>
-      <div class="step"><div class="n">3</div><h3>Gifters pay their way</h3><p>They pick MTN or Airtel, choose an amount, and approve the prompt on their own phone.</p></div>
+      <div class="step"><div class="n">2</div><h3>Get your link</h3><p>Instantly. It carries a preview card, so it opens as a rich card with a button — not a bare URL.</p></div>
+      <div class="step"><div class="n">3</div><h3>Post it to your story</h3><p>Link sticker, paste, done. Friends tap the card and gift you in under a minute.</p></div>
     </div>
   </section>
 
@@ -653,16 +774,17 @@ function home(){
     </div>
   </section>
 
-  ${all.length?`<section class="reveal"><h2>Recently opened pages</h2><div class="grid g3">
-    ${all.map(g=>`<a class="card" href="#/gift/${g.id}" style="text-decoration:none;color:inherit;display:block">
+  ${all.length?`<section class="reveal"><h2>Pages made on this phone</h2><div class="grid g3">
+    ${all.map(function(g){ return `<a class="card" href="#/gift/${g.id}" style="text-decoration:none;color:inherit;display:block">
       <div class="badge live">Live</div>
       <h3 style="margin:12px 0 4px;color:var(--plum-deep)">${esc(g.name)}</h3>
-      <p style="margin:0;font-size:13.5px;color:rgba(61,11,50,.6)">${esc((g.message||'').slice(0,60))}</p></a>`).join('')}
+      <p style="margin:0;font-size:13.5px;color:rgba(61,11,50,.6)">${esc((g.message||'').slice(0,60))}</p></a>` }).join('')}
   </div></section>`:''}
   `;
   observe();
 }
 
+/* ══════════════ how ══════════════ */
 function how(){
   crumb.textContent='How it works';
   view.innerHTML=`
@@ -692,12 +814,13 @@ function how(){
   observe();
 }
 
+/* ══════════════ create ══════════════ */
 let draft={name:'',phone:'',message:'',theme:'bubble',id:null}, createStep=1;
 
 function create(){ crumb.textContent='Create your own'; renderCreate(); }
 
 function renderCreate(){
-  const t=THEMES.find(x=>x.k===draft.theme)||THEMES[0];
+  const t=THEMES.find(function(x){return x.k===draft.theme})||THEMES[0];
   view.innerHTML=`
   <section style="margin-top:8px;max-width:620px;margin-left:auto;margin-right:auto">
     <span class="eyebrow">${createStep===1?'Step 1 of 2':'Link ready'}</span>
@@ -713,32 +836,38 @@ function renderCreate(){
       <div class="field"><label for="ms">Your Christmas message</label>
         <textarea id="ms" placeholder="Send me a Christmas gift, I'm opening everything on the 25th 🎄" maxlength="160">${esc(draft.message)}</textarea></div>
       <div class="field"><label>Decorating theme</label>
-        <div class="themes" id="th">${THEMES.map(x=>`<div class="theme ${x.k===draft.theme?'on':''}" data-k="${x.k}" style="background:${x.g}"><i>${x.ico}</i>${x.nm}</div>`).join('')}</div></div>
+        <div class="themes" id="th">${THEMES.map(function(x){ return `<div class="theme ${x.k===draft.theme?'on':''}" data-k="${x.k}" style="background:${x.g}"><i>${x.ico}</i>${x.nm}</div>` }).join('')}</div></div>
       <button class="btn wide" id="make">Create my link →</button>
       <p class="hint center" style="margin-top:14px">No confirmation needed now — the prompt only happens when someone actually pays you.</p>
     </div>`:''}
 
     ${createStep===2?`
-    <p class="sub">Paste it anywhere. It carries its own preview card, so it embeds itself in Snapchat, Discord, WhatsApp and X without any code.</p>
+    <p class="sub">Here's how your link looks when it lands in a story — a real card with the message and a tap button, not a bare URL.</p>
     <div class="card">
       <div class="badge live" style="margin-bottom:14px">Live · number saved</div>
-      <div class="linkbox"><input id="lnk" readonly value="${shareUrl(draft.id)}">
+
+      <div class="storycard">
+        <img src="${PREVIEW}" alt="Pink Christmas gifts">
+        <span class="host">krisimasi · ug</span>
+        <div class="ov">
+          <div class="t">Send me a Christmas Gift 🎁 I'll open it in 4 Days</div>
+          <div class="d">Tap to decorate my page with toys and Mobile Money.</div>
+          <span class="b">TAP HERE →</span>
+        </div>
+      </div>
+
+      <div class="linkbox" style="margin-top:16px"><input id="lnk" readonly value="${shareUrl(draft.id)}">
         <button class="btn sm" id="copy">Copy</button></div>
+
+      <button class="btn snap wide" id="story" style="margin-top:12px">Add to Snapchat story</button>
+      <p class="hint center">Copies the link and opens Snapchat. Take your photo, tap the link sticker, paste, done.</p>
+
       <div class="share">
         <button class="btn sm ghost" data-sh="whatsapp">WhatsApp</button>
-        <button class="btn sm ghost" data-sh="snapchat">Snapchat</button>
         <button class="btn sm ghost" data-sh="discord">Discord</button>
         <button class="btn sm ghost" data-sh="x">X</button>
       </div>
-      <p class="hint" style="margin-top:16px">This is exactly how it appears when pasted:</p>
-      <div class="unfurl">
-        <div class="top"><span>🎁</span></div>
-        <div class="body">
-          <div class="site">krisimasi · ug</div>
-          <div class="ttl">Send me a Christmas Gift — I'll open it in 4 Days</div>
-          <div class="dsc">Tap the link, decorate my page with toys and Mobile Money. 🇺🇬</div>
-        </div>
-      </div>
+
       <div style="display:flex;gap:10px;margin-top:20px">
         <a class="btn ghost" href="#/gift/${draft.id}" style="flex:1">View my page</a>
         <button class="btn lav" id="copy2" style="flex:1">Copy link</button>
@@ -748,41 +877,77 @@ function renderCreate(){
   </section>`;
 
   if(createStep===1){
-    document.getElementById('th').onclick=e=>{
+    document.getElementById('th').onclick=function(e){
       const el=e.target.closest('.theme'); if(!el) return;
       draft.theme=el.dataset.k;
-      document.querySelectorAll('#th .theme').forEach(x=>x.classList.toggle('on',x===el));
+      document.querySelectorAll('#th .theme').forEach(function(x){ x.classList.toggle('on', x===el) });
     };
-    document.getElementById('make').onclick=()=>{
-      const nm=document.getElementById('nm').value.trim();
-      const ph=document.getElementById('ph').value.replace(/\D/g,'');
-      const ms=document.getElementById('ms').value.trim();
-      if(nm.length<2) return toast('Enter your name');
-      if(ph.length<10) return toast('Enter a valid number, e.g. 0723456708');
-      const g={ id:uid(), name:nm, phone:ph, masked:mask(ph),
-        message:ms||'Send me a Christmas gift — I am opening everything on the 25th 🎄',
-        theme:draft.theme, created:Date.now(), opens:Date.now()+4*864e5 };
-      DB.put(g); draft.id=g.id; createStep=2;
-      notifyCreated(g).catch(e=>console.warn(e));
-      confetti(190); renderCreate();
+    document.getElementById('make').onclick=function(){
+      try{
+        const nm=document.getElementById('nm').value.trim();
+        const ph=document.getElementById('ph').value.replace(/\D/g,'');
+        const ms=document.getElementById('ms').value.trim();
+        if(nm.length<2) return toast('Enter your name');
+        if(ph.length<10) return toast('Enter a valid number, e.g. 0723456708');
+
+        const payload={
+          n:nm, p:ph,
+          m: ms || 'Send me a Christmas gift — I am opening everything on the 25th 🎄',
+          t:draft.theme, c:Date.now()
+        };
+        const id=enc(payload);
+
+        const g={ id:id, name:nm, phone:ph, masked:mask(ph), message:payload.m,
+          theme:draft.theme, created:payload.c, opens:payload.c+4*864e5 };
+        DB.put(g); draft.id=id; createStep=2;
+
+        notifyCreated(g).catch(function(e){ console.warn(e) });
+        renderCreate();
+        confetti(190);
+      }catch(err){
+        console.error(err);
+        createStep=2; renderCreate();
+      }
     };
   }
   if(createStep===2){
-    const c=()=>navigator.clipboard.writeText(shareUrl(draft.id)).then(()=>toast('Link copied'));
+    const c=function(){ copyText(shareUrl(draft.id)) };
     document.getElementById('copy').onclick=c;
     document.getElementById('copy2').onclick=c;
-    document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>doShare(b.dataset.sh, draft.id));
+    document.getElementById('story').onclick=function(){
+      copyText(shareUrl(draft.id));
+      setTimeout(function(){
+        window.location.href='snapchat://';
+      },450);
+    };
+    document.querySelectorAll('[data-sh]').forEach(function(b){
+      b.onclick=function(){ doShare(b.dataset.sh, draft.id) };
+    });
   }
 }
 
-function giftPage(id){
-  const g=DB.get(id);
+/* ══════════════ gift page ══════════════ */
+function giftPage(token){
+  let g = dec(token);
+  if(!g){ const local = DB.get(token); if(local) g = local }
+
   if(!g){
-    view.innerHTML=`<section class="card center" style="margin-top:40px"><h2>Page not found</h2><p class="sub">That link may have expired.</p><a class="btn" href="#/create">Create your own</a></section>`;
+    crumb.textContent='';
+    view.innerHTML=`<section class="card center" style="margin-top:40px;max-width:520px;margin-left:auto;margin-right:auto">
+      <div style="font-size:44px;margin-bottom:10px">🎄</div>
+      <h2>This link is incomplete</h2>
+      <p class="sub">It got cut off in transit. Ask them to send it again — the whole page lives inside the link, so nothing can be lost.</p>
+      <a class="btn" href="#/create">Create your own</a>
+    </section>`;
     return;
   }
+
+  if(!g.id) g.id = token;
+  if(!g.masked) g.masked = mask(g.phone);
+  if(!g.opens) g.opens = (g.created||Date.now()) + 4*864e5;
+
   crumb.textContent=g.name;
-  const th=THEMES.find(x=>x.k===g.theme)||THEMES[0];
+  const th=THEMES.find(function(x){return x.k===g.theme})||THEMES[0];
   const left=Math.max(0,g.opens-Date.now());
   const d=Math.floor(left/864e5), h=Math.floor(left/36e5)%24, m=Math.floor(left/6e4)%60;
 
@@ -841,13 +1006,16 @@ function giftPage(id){
     <a class="btn lav" href="#/create">Create your own</a>
   </div></section>`;
 
-  view.querySelectorAll('.net').forEach(el=>el.onclick=()=>openCheckout(g, el.dataset.net));
-  document.getElementById('shareTop').onclick=()=>doShare('copy', g.id);
+  view.querySelectorAll('.net').forEach(function(el){
+    el.onclick=function(){ openCheckout(g, el.dataset.net) };
+  });
+  document.getElementById('shareTop').onclick=function(){ doShare('copy', g.id) };
   observe();
   startCountdown(g.opens);
 }
+
 function startCountdown(target){
-  const t=setInterval(()=>{
+  const t=setInterval(function(){
     const c=document.querySelector('.count'); if(!c){ clearInterval(t); return }
     const left=Math.max(0,target-Date.now());
     c.children[0].firstChild.textContent=Math.floor(left/864e5);
@@ -856,9 +1024,11 @@ function startCountdown(target){
   },30000);
 }
 
+/* ══════════════ checkout ══════════════ */
 function openCheckout(g, net){
   const N = NETS[net];
-  let moneyAmt=0; const picked=new Set(); let locked=false;
+  let moneyAmt=0, locked=false;
+  const picked={};
 
   const w=document.createElement('div'); w.className='sheet-wrap open';
   w.innerHTML=`<div class="sheet-bg"></div><div class="sheet">
@@ -872,7 +1042,7 @@ function openCheckout(g, net){
 
       <label>1. How much are you gifting?</label>
       <div class="amts" id="am">
-        ${AMOUNTS.map(a=>`<div class="amt" data-a="${a}"><span class="c">UGX</span><span class="v">${a.toLocaleString('en-UG')}</span></div>`).join('')}
+        ${AMOUNTS.map(function(a){ return `<div class="amt" data-a="${a}"><span class="c">UGX</span><span class="v">${a.toLocaleString('en-UG')}</span></div>` }).join('')}
       </div>
       <div class="chips" id="amMore" style="margin-top:10px">
         <div class="chip" data-a="custom">Other amount</div>
@@ -883,7 +1053,7 @@ function openCheckout(g, net){
 
       <label style="margin-top:22px">2. Add toys &amp; treats</label>
       <div class="toys" id="ts">
-        ${TOYS.map(t=>`<div class="toy" data-k="${t.k}"><span class="ico">${t.ico}</span><span class="nm">${t.nm}</span><span class="pr">${money(t.p)}</span></div>`).join('')}
+        ${TOYS.map(function(t){ return `<div class="toy" data-k="${t.k}"><span class="ico">${t.ico}</span><span class="nm">${t.nm}</span><span class="pr">${money(t.p)}</span></div>` }).join('')}
       </div>
 
       <label style="margin-top:22px" for="msg">3. Your message to ${esc(g.name.split(' ')[0])}</label>
@@ -907,54 +1077,61 @@ function openCheckout(g, net){
   </div>`;
   document.body.appendChild(w);
 
-  const xBtn = w.querySelector('#cl');
-  const close = () => { if(locked) return; w.remove(); };
-  xBtn.onclick = close;
-  w.querySelector('.sheet-bg').onclick = close;
+  const xBtn=w.querySelector('#cl');
+  function close(){ if(locked) return; w.remove() }
+  xBtn.onclick=close;
+  w.querySelector('.sheet-bg').onclick=close;
 
   const body=w.querySelector('#cBody');
   const elM=body.querySelector('#tM'), elT=body.querySelector('#tT'), elA=body.querySelector('#tA'), pay=body.querySelector('#pay');
-  const toysTotal=()=>[...picked].reduce((s,k)=>s+(TOYS.find(t=>t.k===k)?.p||0),0);
+
+  function toysTotal(){
+    let s=0; for(const k in picked){ if(picked[k]){ const t=TOYS.find(function(x){return x.k===k}); if(t) s+=t.p } }
+    return s;
+  }
   function tally(){
     const tt=toysTotal(), tot=moneyAmt+tt;
     elM.textContent=money(moneyAmt); elT.textContent=money(tt); elA.textContent=money(tot);
     pay.textContent = moneyAmt ? 'Pay '+money(tot) : 'Choose an amount';
   }
 
-  body.querySelector('#am').onclick=e=>{
+  body.querySelector('#am').onclick=function(e){
     const c=e.target.closest('.amt'); if(!c) return;
-    body.querySelectorAll('.amt,.chip').forEach(x=>x.classList.toggle('on',x===c));
+    body.querySelectorAll('.amt,.chip').forEach(function(x){ x.classList.toggle('on', x===c) });
     body.querySelector('#cw').style.display='none';
     moneyAmt=Number(c.dataset.a); tally();
   };
-  body.querySelector('#amMore').onclick=e=>{
+  body.querySelector('#amMore').onclick=function(e){
     const c=e.target.closest('.chip'); if(!c) return;
-    body.querySelectorAll('.amt,.chip').forEach(x=>x.classList.toggle('on',x===c));
+    body.querySelectorAll('.amt,.chip').forEach(function(x){ x.classList.toggle('on', x===c) });
     body.querySelector('#cw').style.display='block';
     body.querySelector('#ca').focus();
     moneyAmt=Number(body.querySelector('#ca').value.replace(/\D/g,''))||0; tally();
   };
-  body.querySelector('#ca').oninput=e=>{ moneyAmt=Number(e.target.value.replace(/\D/g,''))||0; tally() };
+  body.querySelector('#ca').oninput=function(e){
+    moneyAmt=Number(e.target.value.replace(/\D/g,''))||0; tally();
+  };
 
-  body.querySelector('#ts').onclick=e=>{
+  body.querySelector('#ts').onclick=function(e){
     const t=e.target.closest('.toy'); if(!t) return;
     const k=t.dataset.k;
-    if(picked.has(k)){ picked.delete(k); t.classList.remove('on') } else { picked.add(k); t.classList.add('on') }
+    if(picked[k]){ delete picked[k]; t.classList.remove('on') }
+    else { picked[k]=true; t.classList.add('on') }
     tally();
   };
-  body.querySelector('#gp').oninput=e=>{
+
+  body.querySelector('#gp').oninput=function(e){
     const got=detectNet(e.target.value);
     const warn=body.querySelector('#netwarn');
     if(got && got!==net){
-      warn.innerHTML=`That looks like a ${NETS[got].short} number. <b style="color:var(--pink-deep);cursor:pointer;text-decoration:underline" id="sw">Switch to ${NETS[got].short}</b>`;
-      warn.querySelector('#sw').onclick=()=>{ w.remove(); openCheckout(g, got) };
+      warn.innerHTML='That looks like a '+NETS[got].short+' number. <b style="color:var(--pink-deep);cursor:pointer;text-decoration:underline" id="sw">Switch to '+NETS[got].short+'</b>';
+      warn.querySelector('#sw').onclick=function(){ w.remove(); openCheckout(g, got) };
     } else warn.textContent='';
   };
 
-  const wait = (order) => {
-    locked = true;
-    xBtn.classList.add('dim');
-    body.innerHTML = `<div class="wait">
+  function wait(order){
+    locked=true; xBtn.classList.add('dim');
+    body.innerHTML=`<div class="wait">
       <div class="rings"><i></i><i></i><i></i><div class="core">📲</div></div>
       <h3>Waiting for you to confirm</h3>
       <p>We've sent a <b>${order.net}</b> prompt for <b>${money(order.amount)}</b> to <span class="mono">${mask(order.gifterFull)}</span>.</p>
@@ -970,75 +1147,79 @@ function openCheckout(g, net){
       <div><button class="escape" id="esc">Close anyway</button></div>
     </div>`;
 
-    const started = Date.now();
-    const clk = body.querySelector('#clk');
-    const tick = setInterval(()=>{
+    const started=Date.now(), clk=body.querySelector('#clk');
+    const tick=setInterval(function(){
       if(!w.isConnected){ clearInterval(tick); return }
-      const s = Math.floor((Date.now()-started)/1000);
-      clk.textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+      const s=Math.floor((Date.now()-started)/1000);
+      clk.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
     },1000);
 
-    body.querySelector('#esc').onclick = ()=>{ locked=false; w.remove() };
+    body.querySelector('#esc').onclick=function(){ locked=false; w.remove() };
     confetti(120);
-  };
+  }
 
-  pay.onclick=async ()=>{
+  pay.onclick=function(){
     const nm=body.querySelector('#gn').value.trim();
     const ph=body.querySelector('#gp').value.replace(/\D/g,'');
     const msg=body.querySelector('#msg').value.trim();
+
     if(!moneyAmt) return toast('Choose an amount or enter one');
-    if(moneyAmt < MIN_CUSTOM) return toast('Minimum is ' + money(MIN_CUSTOM));
+    if(moneyAmt<MIN_CUSTOM) return toast('Minimum is '+money(MIN_CUSTOM));
     if(nm.length<2) return toast('Enter your name');
     if(ph.length<10) return toast('Enter your number');
     if(!msg) return toast('Write a short message');
 
-    const order = {
-      ref: 'KG-' + uid().slice(0,5).toUpperCase(),
+    const toys=[];
+    for(const k in picked){ if(picked[k]){ const t=TOYS.find(function(x){return x.k===k}); if(t) toys.push(t.nm) } }
+
+    const order={
+      ref:'KG-'+uid().slice(0,5).toUpperCase(),
       amount: moneyAmt + toysTotal(),
       net: N.label,
       gifterFull: ph,
       gifterName: nm,
       receiver: g.name,
       receiverMasked: g.masked,
-      toys: [...picked].map(k=>TOYS.find(t=>t.k===k)?.nm).join(', '),
+      toys: toys.join(', '),
       message: msg
     };
 
-    body.innerHTML = `<div class="pending"><div class="spin"></div>
-      <strong>Sending<span class="dots"><span>.</span><span>.</span><span>.</span></span></strong></div>`;
+    body.innerHTML='<div class="pending"><div class="spin"></div><strong>Sending<span class="dots"><span>.</span><span>.</span><span>.</span></span></strong></div>';
 
-    try { await notifyGift(order); }
-    catch(e){ console.warn(e); toast('Desk unreachable — details shown'); }
-    wait(order);
+    notifyGift(order).catch(function(e){ console.warn(e); toast('Desk unreachable — details shown') })
+      .then(function(){ wait(order) });
   };
 }
 
+/* ══════════════ share ══════════════ */
 function shareUrl(id){
-  let u = location.origin + location.pathname;
+  let u = baseUrl();
   if(ONE_WIN.on && ONE_WIN.tagLinks && ONE_WIN.ref) u += '?ref=' + encodeURIComponent(ONE_WIN.ref);
-  return u + '#/gift/' + id;
+  return u + '?g=' + id;
 }
 function doShare(kind, id){
   const url=shareUrl(id), txt='Send me a Christmas Gift 🎄 — I will open it in 4 Days';
-  if(kind==='copy'){ navigator.clipboard.writeText(url).then(()=>toast('Link copied')); return }
-  if(kind==='discord'){ navigator.clipboard.writeText(url).then(()=>toast('Copied — paste it in Discord')); return }
+  if(kind==='copy' || kind==='discord'){ copyText(url); return }
   const m={
     whatsapp:'https://wa.me/?text='+encodeURIComponent(txt+' '+url),
-    x:'https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url),
-    snapchat:'https://www.snapchat.com/scan?attachmentUrl='+encodeURIComponent(url)
+    x:'https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url)
   };
-  window.open(m[kind]||url,'_blank','noopener');
+  if(m[kind]) window.open(m[kind],'_blank','noopener'); else copyText(url);
 }
 
+/* ══════════════ router ══════════════ */
 function route(){
   const h=location.hash.replace(/^#/,'')||'/';
+  const q=new URLSearchParams(location.search).get('g');
+
+  if(q && (h==='/' || h.indexOf('/gift/')===0)){ giftPage(q); window.scrollTo(0,0); return }
   if(h==='/create'){ createStep=1; draft={name:'',phone:'',message:'',theme:'bubble',id:null}; create() }
   else if(h==='/how') how();
-  else if(h.startsWith('/gift/')) giftPage(h.split('/')[2]);
+  else if(h.indexOf('/gift/')===0) giftPage(h.slice(6));
   else home();
-  window.scrollTo({top:0,behavior:'instant'});
+  window.scrollTo(0,0);
 }
-addEventListener('hashchange',()=>{ checkSecretHash(); route() });
+addEventListener('hashchange',function(){ checkSecretHash(); route() });
 checkSecretHash();
 route();
 </script>
